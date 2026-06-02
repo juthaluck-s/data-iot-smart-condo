@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Property Management Portal | ระบบบริหารจัดการอาคารอัจฉริยะ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #f8fafc; /* Slate 50 */
+            color: #1e293b; /* Slate 800 */
+        }
+        .menu-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Header / Hero Section -->
+    <header class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white py-16 px-4 shadow-lg">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="inline-block bg-slate-800/50 rounded-full px-4 py-1.5 text-sm font-medium text-slate-300 mb-6 border border-slate-700">
+                Property Technology Solutions
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">ระบบบริหารจัดการอาคารอัจฉริยะ</h1>
+            <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto font-light">
+                ศูนย์รวมเครื่องมือวิเคราะห์และเปรียบเทียบเทคโนโลยี Smart Building เพื่อการลงทุนที่คุ้มค่าสำหรับโครงการของคุณ
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Navigation Menu -->
+    <main class="max-w-6xl mx-auto px-4 py-12 flex-grow w-full">
+        <div class="mb-8 border-b border-slate-200 pb-4">
+            <h2 class="text-2xl font-semibold text-slate-800">เลือกระบบที่ต้องการเปรียบเทียบ</h2>
+            <p class="text-slate-500">คลิกที่โมดูลด้านล่างเพื่อเข้าสู่หน้าต่างวิเคราะห์ข้อมูลและราคา</p>
+        </div>
+
+        <!-- Grid Layout for 5 Items -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Card 1: Water Meter -->
+            <a href="watermiter.html" class="menu-card bg-white rounded-2xl p-6 border border-slate-100 flex flex-col h-full group relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+                <div class="text-5xl mb-4 bg-blue-100 w-20 h-20 flex items-center justify-center rounded-2xl text-blue-600 shadow-sm">💧</div>
+                <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-blue-600 transition-colors">มิเตอร์น้ำออนไลน์</h3>
+                <p class="text-slate-500 text-sm flex-grow mb-6">
+                    เปรียบเทียบเทคโนโลยี Wi-Fi, Pulse และ NB-IoT สำหรับระบบประปา พร้อมวิเคราะห์ความคุ้มค่า
+                </p>
+                <div class="flex items-center text-blue-600 font-medium text-sm mt-auto">
+                    <span>เริ่มต้นเปรียบเทียบ</span>
+                    <span class="ml-2 group-hover:translate-x-1 transition-transform">➔</span>
+                </div>
+            </a>
+
+            <!-- Card 2: Electricity Meter -->
+            <a href="electricity.html" class="menu-card bg-white rounded-2xl p-6 border border-slate-100 flex flex-col h-full group relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-amber-50 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+                <div class="text-5xl mb-4 bg-amber-100 w-20 h-20 flex items-center justify-center rounded-2xl text-amber-600 shadow-sm">⚡</div>
+                <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-amber-600 transition-colors">มิเตอร์ไฟฟ้าออนไลน์</h3>
+                <p class="text-slate-500 text-sm flex-grow mb-6">
+                    ตรวจสอบราคาและสเปคของสมาร์ทมิเตอร์ไฟฟ้า เพื่อการจัดการพลังงานที่มีประสิทธิภาพ
+                </p>
+                <div class="flex items-center text-amber-600 font-medium text-sm mt-auto">
+                    <span>เริ่มต้นเปรียบเทียบ</span>
+                    <span class="ml-2 group-hover:translate-x-1 transition-transform">➔</span>
+                </div>
+            </a>
+
+            <!-- Card 3: Smart Lighting -->
+            <a href="light.html" class="menu-card bg-white rounded-2xl p-6 border border-slate-100 flex flex-col h-full group relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-50 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+                <div class="text-5xl mb-4 bg-yellow-100 w-20 h-20 flex items-center justify-center rounded-2xl text-yellow-600 shadow-sm">💡</div>
+                <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-yellow-600 transition-colors">ระบบเปิด/ปิดไฟอัจฉริยะ</h3>
+                <p class="text-slate-500 text-sm flex-grow mb-6">
+                    ประเมินราคาระบบควบคุมแสงสว่างอัตโนมัติ สวิตช์อัจฉริยะ และเซ็นเซอร์ตรวจจับความเคลื่อนไหว
+                </p>
+                <div class="flex items-center text-yellow-600 font-medium text-sm mt-auto">
+                    <span>เริ่มต้นเปรียบเทียบ</span>
+                    <span class="ml-2 group-hover:translate-x-1 transition-transform">➔</span>
+                </div>
+            </a>
+
+            <!-- Card 4: Smart Door -->
+            <a href="door.html" class="menu-card bg-white rounded-2xl p-6 border border-slate-100 flex flex-col h-full group relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+                <div class="text-5xl mb-4 bg-emerald-100 w-20 h-20 flex items-center justify-center rounded-2xl text-emerald-600 shadow-sm">🚪</div>
+                <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-emerald-600 transition-colors">ระบบประตูอัตโนมัติ</h3>
+                <p class="text-slate-500 text-sm flex-grow mb-6">
+                    เปรียบเทียบ Digital Door Lock, Access Control และระบบสแกนใบหน้าสำหรับเข้า-ออกอาคาร
+                </p>
+                <div class="flex items-center text-emerald-600 font-medium text-sm mt-auto">
+                    <span>เริ่มต้นเปรียบเทียบ</span>
+                    <span class="ml-2 group-hover:translate-x-1 transition-transform">➔</span>
+                </div>
+            </a>
+
+            <!-- Card 5: CCTV -->
+            <a href="cctv.html" class="menu-card bg-white rounded-2xl p-6 border border-slate-100 flex flex-col h-full group relative overflow-hidden lg:col-start-2">
+                <!-- lg:col-start-2 helps center the 5th item on large screens (which have 3 columns) -->
+                <div class="absolute top-0 right-0 w-32 h-32 bg-rose-50 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+                <div class="text-5xl mb-4 bg-rose-100 w-20 h-20 flex items-center justify-center rounded-2xl text-rose-600 shadow-sm">📹</div>
+                <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-rose-600 transition-colors">ระบบกล้องวงจรปิด (CCTV)</h3>
+                <p class="text-slate-500 text-sm flex-grow mb-6">
+                    ตรวจสอบราคากล้อง IP Camera ระบบบันทึกภาพผ่านคลาวด์ และระบบ AI วิเคราะห์ความปลอดภัย
+                </p>
+                <div class="flex items-center text-rose-600 font-medium text-sm mt-auto">
+                    <span>เริ่มต้นเปรียบเทียบ</span>
+                    <span class="ml-2 group-hover:translate-x-1 transition-transform">➔</span>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto py-8 text-center text-slate-500 text-sm">
+        <div class="max-w-6xl mx-auto px-4">
+            <p>&copy; 2026 Smart Property Management Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

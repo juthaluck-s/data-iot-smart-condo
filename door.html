@@ -1,0 +1,518 @@
+<!-- Chosen Palette: Calm Harmony (Stone Backgrounds with Rose, Blue, and Emerald Accents) -->
+<!-- Application Structure Plan: The SPA uses a user-centric "Dashboard & Wizard" approach. Includes top navigation bar with Back button. The structure maintains the Interactive Need-Based Selector, quantitative Data Visualizations (charts), and Detailed Specification Grid covering all 6 requested points explicitly adding clear Brand, Model, and Thai Distributor data for Smart Door/Access Control Systems. -->
+<!-- Visualization & Content Choices: 1. Recommendation Wizard -> Goal: Organize/Inform. 2. Price Comparison -> Goal: Compare -> Bar Chart (Chart.js). 3. Warranty Comparison -> Goal: Compare -> Horizontal Bar Chart (Chart.js). ALL visual elements use HTML/CSS and Unicode icons. NO SVG/Mermaid used. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบวิเคราะห์และเลือกซื้อระบบประตูอัตโนมัติ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #fafaf9;
+            color: #292524;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .interactive-btn {
+            transition: all 0.3s ease;
+        }
+        .interactive-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .type-rose { border-top-color: #f43f5e; }
+        .type-blue { border-top-color: #3b82f6; }
+        .type-emerald { border-top-color: #10b981; }
+    </style>
+</head>
+<body class="antialiased pb-20">
+
+    <!-- Top Navigation / Back Button -->
+    <nav class="bg-stone-900 px-4 pt-6 pb-2">
+        <div class="max-w-6xl mx-auto">
+            <a href="index.html" class="inline-flex items-center text-sm font-medium text-stone-300 hover:text-white transition-colors group">
+                <span class="mr-2 text-lg transform group-hover:-translate-x-1 transition-transform">←</span> กลับหน้าหลัก (Home)
+            </a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="bg-stone-900 text-stone-50 pb-12 pt-4 px-4 shadow-md">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between">
+            <div class="mb-6 md:mb-0">
+                <h1 class="text-3xl md:text-4xl font-bold tracking-tight flex items-center gap-3">
+                    <span class="text-4xl text-emerald-400">🚪</span> คู่มือเปรียบเทียบระบบประตูอัตโนมัติ
+                </h1>
+                <p class="mt-2 text-stone-400 text-lg max-w-2xl font-light">
+                    เจาะลึกสเปค ยี่ห้อ รุ่น ราคาในไทย และผู้จัดจำหน่าย สำหรับ Digital Door Lock และ Access Control
+                </p>
+            </div>
+            <div class="flex gap-2">
+                <span class="px-3 py-1 bg-stone-800 rounded-full text-sm text-stone-300 border border-stone-700">Aqara (Smart Lock)</span>
+                <span class="px-3 py-1 bg-stone-800 rounded-full text-sm text-stone-300 border border-stone-700">ZKTeco (Access)</span>
+                <span class="px-3 py-1 bg-stone-800 rounded-full text-sm text-stone-300 border border-stone-700">Hikvision (Face)</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 mt-10 space-y-12">
+
+        <!-- Section: Interactive Selector -->
+        <section class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 md:p-10">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-stone-800 mb-2">🎯 ผู้ช่วยเลือกระบบประตูอัจฉริยะ (Model Selector)</h2>
+                <p class="text-stone-500">คลิกเลือกรูปแบบสถานที่การใช้งานของคุณ เพื่อดูแบรนด์ รุ่น และผู้จัดจำหน่ายที่เหมาะสมที่สุด</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <button onclick="selectMeter('home')" id="btn-home" class="interactive-btn bg-stone-50 border-2 border-stone-200 rounded-xl p-6 text-left focus:outline-none focus:border-rose-500 focus:ring-1 focus:ring-rose-500">
+                    <div class="text-3xl mb-3">🏠</div>
+                    <h3 class="font-bold text-lg text-stone-800">บ้านเดี่ยว / คอนโด</h3>
+                    <p class="text-sm text-stone-500 mt-1">สวยงาม ทันสมัย สแกนนิ้ว/กดรหัส แจ้งเตือนผ่านมือถือ</p>
+                </button>
+                <button onclick="selectMeter('dorm')" id="btn-dorm" class="interactive-btn bg-stone-50 border-2 border-stone-200 rounded-xl p-6 text-left focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                    <div class="text-3xl mb-3">🏢</div>
+                    <h3 class="font-bold text-lg text-stone-800">หอพัก / ประตูส่วนกลาง</h3>
+                    <p class="text-sm text-stone-500 mt-1">คุมการเข้าออกประตูเมน ใช้แม่เหล็กไฟฟ้า ทนทานคนเข้าออกเยอะ</p>
+                </button>
+                <button onclick="selectMeter('factory')" id="btn-factory" class="interactive-btn bg-stone-50 border-2 border-stone-200 rounded-xl p-6 text-left focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500">
+                    <div class="text-3xl mb-3">🏭</div>
+                    <h3 class="font-bold text-lg text-stone-800">บริษัท / สำนักงานใหญ่</h3>
+                    <p class="text-sm text-stone-500 mt-1">สแกนใบหน้าไร้สัมผัส บันทึกเวลาทำงาน เชื่อมระบบ HR</p>
+                </button>
+            </div>
+
+            <div id="recommendation-result" class="hidden rounded-xl p-6 border-l-8 fade-in transition-all">
+                <div class="flex items-start gap-4">
+                    <div id="rec-icon" class="text-5xl"></div>
+                    <div class="flex-grow">
+                        <p class="text-sm font-semibold uppercase tracking-wider mb-1" id="rec-subtitle"></p>
+                        <h3 class="text-2xl font-bold mb-1" id="rec-title"></h3>
+                        <div class="flex flex-col md:flex-row md:items-center gap-4 mb-3">
+                            <p class="text-stone-700 font-medium text-lg" id="rec-price"></p>
+                            <span class="hidden md:block text-stone-300">|</span>
+                            <p class="text-sm font-medium px-3 py-1 rounded-full inline-block" id="rec-distributor"></p>
+                        </div>
+                        <p class="text-stone-600 mb-3" id="rec-desc"></p>
+                        <ul class="space-y-2 text-sm text-stone-700 bg-white/50 p-4 rounded-lg" id="rec-bullets"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Quantitative Data (Charts) -->
+        <section>
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-stone-800 mb-2">📊 วิเคราะห์ข้อมูลเชิงปริมาณแยกตามรุ่น (ราคา & ประกัน)</h2>
+                <p class="text-stone-500">เปรียบเทียบช่วงราคาโดยประมาณอย่างแน่ชัด และระยะเวลาการรับประกันของแต่ละระบบ</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 flex flex-col">
+                    <h3 class="text-lg font-bold text-stone-800 mb-1">เปรียบเทียบช่วงราคา (บาท/ประตู)</h3>
+                    <p class="text-sm text-stone-500 mb-6">ราคาโดยประมาณรวมอุปกรณ์ล็อคและแผงควบคุมหลัก</p>
+                    <div class="flex-grow flex items-center justify-center">
+                        <div class="chart-container">
+                            <canvas id="priceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 flex flex-col">
+                    <h3 class="text-lg font-bold text-stone-800 mb-1">ระยะเวลาประกันมาตรฐาน (เดือน)</h3>
+                    <p class="text-sm text-stone-500 mb-6">ความคุ้มครองตัวเครื่องจากศูนย์ไทย</p>
+                    <div class="flex-grow flex items-center justify-center">
+                        <div class="chart-container">
+                            <canvas id="warrantyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Qualitative Data (Specs Grid) -->
+        <section class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 md:p-10">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-stone-800 mb-2">📋 ข้อมูลเจาะลึก 6 ประเด็นสำคัญ + ผู้จัดจำหน่าย</h2>
+                <p class="text-stone-500">เปรียบเทียบสเปคเชิงลึกของแต่ละยี่ห้อ รุ่น และแหล่งจำหน่ายในไทย เพื่อความมั่นใจในการใช้งานระยะยาว</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Model 1 -->
+                <div class="bg-stone-50 rounded-xl p-6 border-t-4 type-rose hover:bg-rose-50 transition-colors shadow-sm">
+                    <h3 class="text-lg font-bold text-rose-600 mb-1 flex items-center gap-2">
+                        <span>1.</span> ยี่ห้อ: Aqara / Philips
+                    </h3>
+                    <p class="text-sm font-medium text-stone-800 mb-1 ml-6">รุ่น: D100 Zigbee / EasyKey 7300</p>
+                    <p class="text-xs text-stone-500 mb-4 ml-6">(Digital Door Lock สำหรับบานประตูไม้/เหล็ก)</p>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">💰</span>
+                            <div><span class="font-semibold text-stone-700">1. ราคา:</span> <span class="text-stone-600">ประมาณ 12,000 - 15,000 บาท / ประตู</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">🏪</span>
+                            <div><span class="font-semibold text-stone-700">ผู้จัดจำหน่าย:</span> <span class="text-stone-600">Aqara Thailand, .Life, Boonthavorn, HomePro</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">🛡️</span>
+                            <div><span class="font-semibold text-stone-700">2. ประกัน:</span> <span class="text-stone-600">1 - 2 ปี (พร้อมบริการ On-site Service)</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">🏢</span>
+                            <div><span class="font-semibold text-stone-700">3. การใช้งาน:</span> <span class="text-stone-600">เหมาะกับ **บ้านพักอาศัย และ คอนโด** (สวยงาม แจ้งเตือนเข้ามือถือเวลาคนเปิดประตู สร้างรหัสชั่วคราวได้)</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">📱</span>
+                            <div><span class="font-semibold text-stone-700">4. แอปพลิเคชัน:</span> <span class="text-stone-600">Aqara Home / Apple HomeKit / Philips EasyKey</span></div>
+                        </div>
+                        <div class="flex items-start gap-2 pt-2 border-t border-stone-200">
+                            <span class="text-lg mt-0.5">🔧</span>
+                            <div><span class="font-semibold text-stone-700">5. วิธีติดตั้ง:</span> <span class="text-stone-600">เจาะบานประตูใหม่ เปลี่ยนชุดล็อค (Mortise) ทั้งชุด <span class="text-teal-600 font-medium">ใช้แบตเตอรี่แบบชาร์จได้ (Type-C) หรือถ่าน AA ไม่ต้องเดินสายไฟ</span></span></div>
+                        </div>
+                        <div class="flex items-start gap-2 pt-2 border-t border-stone-200">
+                            <span class="text-lg mt-0.5">📏</span>
+                            <div><span class="font-semibold text-stone-700">6. ระยะทาง & สัดส่วน:</span> <span class="text-stone-600">ต้องติดตั้ง **1 เครื่อง ต่อ 1 ห้อง (บานประตู)** และต้องมีกล่อง Hub (Gateway) อยู่ในระยะ 10 เมตรเพื่อเชื่อมเน็ต</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model 2 -->
+                <div class="bg-stone-50 rounded-xl p-6 border-t-4 type-blue hover:bg-blue-50 transition-colors shadow-sm">
+                    <h3 class="text-lg font-bold text-blue-700 mb-1 flex items-center gap-2">
+                        <span>2.</span> ยี่ห้อ: ZKTeco / HIP
+                    </h3>
+                    <p class="text-sm font-medium text-stone-800 mb-1 ml-6">รุ่น: ZKTeco F18 / HIP CM104</p>
+                    <p class="text-xs text-stone-500 mb-4 ml-6">(เครื่องสแกนนิ้ว/ทาบบัตร พร้อมกลอนแม่เหล็กไฟฟ้า)</p>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">💰</span>
+                            <div><span class="font-semibold text-stone-700">1. ราคา:</span> <span class="text-stone-600">ประมาณ 3,500 - 6,000 บาท (ราคารวมกลอนแม่เหล็ก 600 ปอนด์ และ Power Supply)</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">🏪</span>
+                            <div><span class="font-semibold text-stone-700">ผู้จัดจำหน่าย:</span> <span class="text-stone-600">ZKTeco Thailand, HIP Global, ตัวแทนติดตั้งกล้องและระบบรักษาความปลอดภัย</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">🛡️</span>
+                            <div><span class="font-semibold text-stone-700">2. ประกัน:</span> <span class="text-stone-600">1 - 2 ปี (มีอะไหล่เปลี่ยนง่าย)</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">🏢</span>
+                            <div><span class="font-semibold text-stone-700">3. การใช้งาน:</span> <span class="text-stone-600">เหมาะกับ **ประตูเมนหอพัก และ อพาร์ตเมนต์** (ทนการดึงกระชาก ลบสิทธิ์คนย้ายออกได้ง่าย)</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">📱</span>
+                            <div><span class="font-semibold text-stone-700">4. แอปพลิเคชัน:</span> <span class="text-stone-600">ZKBioBT (Bluetooth) / โปรแกรม Time Attendance บน PC</span></div>
+                        </div>
+                        <div class="flex items-start gap-2 pt-2 border-t border-stone-200">
+                            <span class="text-lg mt-0.5">🔧</span>
+                            <div><span class="font-semibold text-stone-700">5. วิธีติดตั้ง:</span> <span class="text-stone-600">ยึดเครื่องสแกนที่ผนัง ยึดชุดแม่เหล็กที่ขอบประตูบานสวิง/บานเลื่อน <span class="text-rose-600 font-medium">ต้องเดินสายไฟ 12V และเดินสายสัญญาณ LAN เข้าระบบส่วนกลาง</span></span></div>
+                        </div>
+                        <div class="flex items-start gap-2 pt-2 border-t border-stone-200">
+                            <span class="text-lg mt-0.5">📏</span>
+                            <div><span class="font-semibold text-stone-700">6. ระยะทาง & สัดส่วน:</span> <span class="text-stone-600">ติดตั้ง **1 ชุด ต่อ 1 ประตูทางเข้าชั้น/ตึก** สามารถต่อสาย LAN รวมหลายๆ ประตูเข้าเซิร์ฟเวอร์คอมพิวเตอร์เครื่องเดียวได้</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model 3 -->
+                <div class="bg-stone-50 rounded-xl p-6 border-t-4 type-emerald hover:bg-emerald-50 transition-colors shadow-sm">
+                    <h3 class="text-lg font-bold text-emerald-600 mb-1 flex items-center gap-2">
+                        <span>3.</span> ยี่ห้อ: Hikvision / Dahua
+                    </h3>
+                    <p class="text-sm font-medium text-stone-800 mb-1 ml-6">รุ่น: MinMoe Face Recognition (DS-K1T671)</p>
+                    <p class="text-xs text-stone-500 mb-4 ml-6">(ระบบสแกนใบหน้า AI อัจฉริยะแบบไร้สัมผัส)</p>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">💰</span>
+                            <div><span class="font-semibold text-stone-700">1. ราคา:</span> <span class="text-stone-600">ประมาณ 15,000 - 25,000+ บาท / ประตู</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">🏪</span>
+                            <div><span class="font-semibold text-stone-700">ผู้จัดจำหน่าย:</span> <span class="text-stone-600">Hikvision Thailand, SIS Distribution, VST ECS, SI Solutions</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">🛡️</span>
+                            <div><span class="font-semibold text-stone-700">2. ประกัน:</span> <span class="text-stone-600">2 - 3 ปี (บริการระดับ Enterprise)</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">🏢</span>
+                            <div><span class="font-semibold text-stone-700">3. การใช้งาน:</span> <span class="text-stone-600">เหมาะกับ **บริษัท สำนักงานใหญ่ และ องค์กร** (สแกนไว ไร้สัมผัส เชื่อมระบบลงเวลา HR จุใบหน้าได้หลักหมื่น)</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">📱</span>
+                            <div><span class="font-semibold text-stone-700">4. แอปพลิเคชัน:</span> <span class="text-stone-600">Hik-Connect / HikCentral Professional (ระบบ Server)</span></div>
+                        </div>
+                        <div class="flex items-start gap-2 pt-2 border-t border-stone-200">
+                            <span class="text-lg mt-0.5">🔧</span>
+                            <div><span class="font-semibold text-stone-700">5. วิธีติดตั้ง:</span> <span class="text-stone-600">ติดตั้งบนผนัง หรือบนเครื่องกั้นทางเดิน (Turnstile) <span class="text-rose-600 font-medium">เดินสาย LAN (TCP/IP) และสายไฟเข้าสู่ตู้ควบคุมความปลอดภัย</span></span></div>
+                        </div>
+                        <div class="flex items-start gap-2 pt-2 border-t border-stone-200">
+                            <span class="text-lg mt-0.5">📏</span>
+                            <div><span class="font-semibold text-stone-700">6. ระยะทาง & สัดส่วน:</span> <span class="text-stone-600">ใช้ **1 เครื่อง ต่อ 1 ประตู** แต่บริหารจัดการผ่านเครือข่าย LAN/WAN แบบไร้ขีดจำกัด คุมข้ามสาขา/ข้ามจังหวัดได้จากศูนย์กลาง</span></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const appState = {
+            selectedType: null
+        };
+
+        const recommendationData = {
+            home: {
+                subtitle: 'เหมาะสำหรับ: บ้านเดี่ยว / คอนโด',
+                title: 'ยี่ห้อ Aqara รุ่น D100 Smart Door Lock',
+                price: 'ราคาประมาณ: 12,000 - 15,000 บาท',
+                distributor: '🏪 ตัวแทนจำหน่าย: Aqara Thailand, .Life, Boonthavorn',
+                distributorColor: 'bg-rose-100 text-rose-800',
+                desc: 'สมาร์ทล็อคดีไซน์พรีเมียม สแกนนิ้วปุ๊บผลักประตูเข้าได้เลย สะดวกสบาย และปลอดภัยสูงสุด',
+                icon: '🏠',
+                color: 'bg-rose-50',
+                border: 'border-rose-500',
+                textColor: 'text-rose-700',
+                bullets: [
+                    '✓ รองรับ 6 วิธี: สแกนลายนิ้วมือ, รหัสผ่าน, คีย์การ์ด, กุญแจ, แอป, Apple Home Key',
+                    '✓ ใช้แบตเตอรี่ชาร์จซ้ำได้ (Type-C) ใช้งานได้นาน 6-12 เดือน',
+                    '✓ สร้างรหัสผ่านแบบใช้ครั้งเดียว (One-time password) ให้แม่บ้านได้',
+                    '⚠ ข้อจำกัด: ต้องเช็คความหนาของบานประตูไม้/เหล็กเดิม ว่าสามารถเจาะใส่ได้หรือไม่'
+                ]
+            },
+            dorm: {
+                subtitle: 'เหมาะสำหรับ: หอพัก / อพาร์ตเมนต์',
+                title: 'ยี่ห้อ ZKTeco รุ่น F18 Access Control',
+                price: 'ราคาประมาณ: 3,500 - 6,000 บาท / ประตู (พร้อมชุดแม่เหล็ก)',
+                distributor: '🏪 ตัวแทนจำหน่าย: ZKTeco Thailand, ตัวแทนติดตั้งอิสระ',
+                distributorColor: 'bg-blue-100 text-blue-800',
+                desc: 'ระบบควบคุมการเข้าออกยอดฮิต ทนทานต่อการเปิดปิดหลักร้อยครั้งต่อวัน ใช้กลอนแม่เหล็กไฟฟ้า',
+                icon: '🏢',
+                color: 'bg-blue-50',
+                border: 'border-blue-500',
+                textColor: 'text-blue-700',
+                bullets: [
+                    '✓ รองรับการสแกนนิ้วมือ และทาบคีย์การ์ด',
+                    '✓ มีโปรแกรมจัดการบนคอมพิวเตอร์ ลบสิทธิ์คนเช่าย้ายออกได้ทันที ป้องกันคนปั๊มกุญแจ',
+                    '✓ หากไฟดับ ระบบมีแบตเตอรี่สำรอง (UPS) ให้ใช้ต่อได้ 2-4 ชั่วโมง',
+                    '⚠ ข้อจำกัด: ดีไซน์เป็นกล่องอุตสาหกรรม ไม่เน้นความสวยงาม และต้องเดินสายไฟ'
+                ]
+            },
+            factory: {
+                subtitle: 'เหมาะสำหรับ: บริษัท / สำนักงานใหญ่ / โรงงาน',
+                title: 'ยี่ห้อ Hikvision รุ่น MinMoe Face Recognition',
+                price: 'ราคาประมาณ: 15,000 - 25,000+ บาท / ประตู',
+                distributor: '🏪 ตัวแทนจำหน่าย: Hikvision Thailand, SIS, VST ECS',
+                distributorColor: 'bg-emerald-100 text-emerald-800',
+                desc: 'เทคโนโลยี AI สแกนใบหน้า 3 มิติ รวดเร็ว ไร้สัมผัส เหมาะสำหรับองค์กรที่ต้องการจัดการพนักงานจำนวนมาก',
+                icon: '🏭',
+                color: 'bg-emerald-50',
+                border: 'border-emerald-500',
+                textColor: 'text-emerald-700',
+                bullets: [
+                    '✓ สแกนใบหน้าได้รวดเร็วภายใน 0.2 วินาที แม้ใส่หน้ากากอนามัย',
+                    '✓ ป้องกันการหลอกด้วยภาพถ่าย (Anti-Spoofing)',
+                    '✓ ลิงก์ข้อมูลเข้าสู่ระบบเงินเดือน (Payroll) และ HR อัตโนมัติ',
+                    '⚠ ข้อจำกัด: งบประมาณต่อจุดสูง ต้องมีแผนก IT ช่วยดูแลระบบเครือข่าย Server'
+                ]
+            }
+        };
+
+        function selectMeter(type) {
+            appState.selectedType = type;
+            
+            ['btn-home', 'btn-dorm', 'btn-factory'].forEach(id => {
+                document.getElementById(id).classList.remove('ring-2', 'ring-offset-2');
+            });
+            document.getElementById(`btn-${type}`).classList.add('ring-2', 'ring-offset-2');
+
+            const resultBox = document.getElementById('recommendation-result');
+            const data = recommendationData[type];
+
+            resultBox.className = `rounded-xl p-6 border-l-8 fade-in transition-all mt-6 ${data.color} ${data.border}`;
+            
+            document.getElementById('rec-icon').innerText = data.icon;
+            document.getElementById('rec-subtitle').innerText = data.subtitle;
+            document.getElementById('rec-subtitle').className = `text-sm font-semibold uppercase tracking-wider mb-1 ${data.textColor}`;
+            document.getElementById('rec-title').innerText = data.title;
+            document.getElementById('rec-title').className = `text-2xl font-bold mb-1 ${data.textColor}`;
+            document.getElementById('rec-price').innerText = data.price;
+            document.getElementById('rec-price').className = `text-stone-700 font-bold text-lg`;
+            
+            const distElement = document.getElementById('rec-distributor');
+            distElement.innerText = data.distributor;
+            distElement.className = `text-sm font-medium px-3 py-1 rounded-full inline-block ${data.distributorColor}`;
+
+            document.getElementById('rec-desc').innerText = data.desc;
+            
+            const bulletsHtml = data.bullets.map(b => `<li>${b}</li>`).join('');
+            document.getElementById('rec-bullets').innerHTML = bulletsHtml;
+
+            resultBox.classList.remove('hidden');
+        }
+
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            for (let i = 0; i < words.length; i++) {
+                if ((currentLine + words[i]).length > 16) {
+                    if (currentLine) lines.push(currentLine.trim());
+                    currentLine = words[i] + ' ';
+                } else {
+                    currentLine += words[i] + ' ';
+                }
+            }
+            if (currentLine) lines.push(currentLine.trim());
+            return lines;
+        }
+
+        // Labels for Access Control
+        const labelsRaw = ['Aqara/Philips (Smart Lock)', 'ZKTeco/HIP (Access)', 'Hikvision (Face Scan)'];
+        const chartLabels = labelsRaw.map(wrapLabel);
+
+        // Adjust colors: Rose, Blue, Emerald
+        const colors = {
+            rose: { base: '#f43f5e', bg: 'rgba(244, 63, 94, 0.8)', bgLight: 'rgba(244, 63, 94, 0.2)' },
+            blue: { base: '#3b82f6', bg: 'rgba(59, 130, 246, 0.8)', bgLight: 'rgba(59, 130, 246, 0.2)' },
+            emerald: { base: '#10b981', bg: 'rgba(16, 185, 129, 0.8)', bgLight: 'rgba(16, 185, 129, 0.2)' }
+        };
+
+        const bgColors = [colors.rose.bg, colors.blue.bg, colors.emerald.bg];
+        const borderColors = [colors.rose.base, colors.blue.base, colors.emerald.base];
+        const bgColorsLight = [colors.rose.bgLight, colors.blue.bgLight, colors.emerald.bgLight];
+
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            },
+            titleFont: { family: 'Kanit' },
+            bodyFont: { family: 'Kanit' },
+            padding: 12,
+            cornerRadius: 8
+        };
+
+        // Price Chart Implementation
+        const ctxPrice = document.getElementById('priceChart').getContext('2d');
+        new Chart(ctxPrice, {
+            type: 'bar',
+            data: {
+                labels: chartLabels,
+                datasets: [
+                    {
+                        label: 'ราคาเริ่มต้นขั้นต่ำ',
+                        data: [12000, 3500, 15000],
+                        backgroundColor: bgColors,
+                        borderColor: borderColors,
+                        borderWidth: 1,
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'ราคาสูงสุดโดยประมาณ',
+                        data: [15000, 6000, 25000],
+                        backgroundColor: bgColorsLight,
+                        borderColor: borderColors,
+                        borderWidth: 1,
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { font: { family: 'Kanit' } } },
+                    tooltip: commonTooltipConfig
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'บาท (THB)', font: { family: 'Kanit' } },
+                        ticks: { font: { family: 'Kanit' } }
+                    },
+                    x: {
+                        ticks: { font: { family: 'Kanit' } },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // Warranty Chart Implementation
+        const ctxWarranty = document.getElementById('warrantyChart').getContext('2d');
+        new Chart(ctxWarranty, {
+            type: 'bar',
+            data: {
+                labels: chartLabels,
+                datasets: [{
+                    label: 'ระยะเวลาคุ้มครองสูงสุด (เดือน)',
+                    data: [24, 24, 36], 
+                    backgroundColor: bgColors,
+                    borderColor: borderColors,
+                    borderWidth: 1,
+                    borderRadius: 6,
+                    barThickness: 40
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltipConfig
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'เดือน', font: { family: 'Kanit' } },
+                        ticks: { font: { family: 'Kanit' }, stepSize: 12 }
+                    },
+                    y: {
+                        ticks: { font: { family: 'Kanit' } },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

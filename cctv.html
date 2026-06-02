@@ -1,0 +1,518 @@
+<!-- Chosen Palette: Calm Harmony (Stone Backgrounds with Red, Cyan, and Slate Accents) -->
+<!-- Application Structure Plan: The SPA uses a user-centric "Dashboard & Wizard" approach. Includes top navigation bar with Back button. The structure maintains the Interactive Need-Based Selector, quantitative Data Visualizations (charts), and Detailed Specification Grid covering all 6 requested points explicitly adding clear Brand, Model, and Thai Distributor data for CCTV Systems. -->
+<!-- Visualization & Content Choices: 1. Recommendation Wizard -> Goal: Organize/Inform. 2. Price Comparison -> Goal: Compare -> Bar Chart (Chart.js). 3. Warranty Comparison -> Goal: Compare -> Horizontal Bar Chart (Chart.js). ALL visual elements use HTML/CSS and Unicode icons. NO SVG/Mermaid used. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบวิเคราะห์และเลือกซื้อกล้องวงจรปิด (CCTV)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #fafaf9;
+            color: #292524;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .interactive-btn {
+            transition: all 0.3s ease;
+        }
+        .interactive-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .type-red { border-top-color: #ef4444; }
+        .type-cyan { border-top-color: #06b6d4; }
+        .type-slate { border-top-color: #64748b; }
+    </style>
+</head>
+<body class="antialiased pb-20">
+
+    <!-- Top Navigation / Back Button -->
+    <nav class="bg-stone-900 px-4 pt-6 pb-2">
+        <div class="max-w-6xl mx-auto">
+            <a href="index.html" class="inline-flex items-center text-sm font-medium text-stone-300 hover:text-white transition-colors group">
+                <span class="mr-2 text-lg transform group-hover:-translate-x-1 transition-transform">←</span> กลับหน้าหลัก (Home)
+            </a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="bg-stone-900 text-stone-50 pb-12 pt-4 px-4 shadow-md">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between">
+            <div class="mb-6 md:mb-0">
+                <h1 class="text-3xl md:text-4xl font-bold tracking-tight flex items-center gap-3">
+                    <span class="text-4xl text-red-500">📹</span> คู่มือเปรียบเทียบระบบกล้องวงจรปิด (CCTV)
+                </h1>
+                <p class="mt-2 text-stone-400 text-lg max-w-2xl font-light">
+                    เจาะลึกสเปค ยี่ห้อ รุ่น ราคาในไทย และผู้จัดจำหน่าย สำหรับระบบรักษาความปลอดภัยอัจฉริยะ
+                </p>
+            </div>
+            <div class="flex gap-2">
+                <span class="px-3 py-1 bg-stone-800 rounded-full text-sm text-stone-300 border border-stone-700">Xiaomi/Tapo (Wi-Fi)</span>
+                <span class="px-3 py-1 bg-stone-800 rounded-full text-sm text-stone-300 border border-stone-700">Hikvision (PoE)</span>
+                <span class="px-3 py-1 bg-stone-800 rounded-full text-sm text-stone-300 border border-stone-700">UNV/Axis (AI)</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 mt-10 space-y-12">
+
+        <!-- Section: Interactive Selector -->
+        <section class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 md:p-10">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-stone-800 mb-2">🎯 ผู้ช่วยเลือกระบบกล้องอัจฉริยะ (Model Selector)</h2>
+                <p class="text-stone-500">คลิกเลือกรูปแบบสถานที่การใช้งานของคุณ เพื่อดูแบรนด์ รุ่น และผู้จัดจำหน่ายที่เหมาะสมที่สุด</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <button onclick="selectMeter('home')" id="btn-home" class="interactive-btn bg-stone-50 border-2 border-stone-200 rounded-xl p-6 text-left focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500">
+                    <div class="text-3xl mb-3">🏠</div>
+                    <h3 class="font-bold text-lg text-stone-800">บ้านเดี่ยว / คอนโด</h3>
+                    <p class="text-sm text-stone-500 mt-1">ติดตั้งง่าย เชื่อมต่อ Wi-Fi หมุนดูผ่านมือถือได้ 360 องศา</p>
+                </button>
+                <button onclick="selectMeter('dorm')" id="btn-dorm" class="interactive-btn bg-stone-50 border-2 border-stone-200 rounded-xl p-6 text-left focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500">
+                    <div class="text-3xl mb-3">🏢</div>
+                    <h3 class="font-bold text-lg text-stone-800">หอพัก / อพาร์ตเมนต์</h3>
+                    <p class="text-sm text-stone-500 mt-1">เน้นเดินสาย LAN ไม่พึ่งเน็ตไร้สาย บันทึกลงเครื่อง NVR ส่วนกลาง</p>
+                </button>
+                <button onclick="selectMeter('factory')" id="btn-factory" class="interactive-btn bg-stone-50 border-2 border-stone-200 rounded-xl p-6 text-left focus:outline-none focus:border-slate-500 focus:ring-1 focus:ring-slate-500">
+                    <div class="text-3xl mb-3">🏭</div>
+                    <h3 class="font-bold text-lg text-stone-800">บริษัท / สำนักงานใหญ่</h3>
+                    <p class="text-sm text-stone-500 mt-1">ระบบ AI แจ้งเตือนผู้บุกรุก นับคนเข้าออก ภาพคมชัดระดับ 4K</p>
+                </button>
+            </div>
+
+            <div id="recommendation-result" class="hidden rounded-xl p-6 border-l-8 fade-in transition-all">
+                <div class="flex items-start gap-4">
+                    <div id="rec-icon" class="text-5xl"></div>
+                    <div class="flex-grow">
+                        <p class="text-sm font-semibold uppercase tracking-wider mb-1" id="rec-subtitle"></p>
+                        <h3 class="text-2xl font-bold mb-1" id="rec-title"></h3>
+                        <div class="flex flex-col md:flex-row md:items-center gap-4 mb-3">
+                            <p class="text-stone-700 font-medium text-lg" id="rec-price"></p>
+                            <span class="hidden md:block text-stone-300">|</span>
+                            <p class="text-sm font-medium px-3 py-1 rounded-full inline-block" id="rec-distributor"></p>
+                        </div>
+                        <p class="text-stone-600 mb-3" id="rec-desc"></p>
+                        <ul class="space-y-2 text-sm text-stone-700 bg-white/50 p-4 rounded-lg" id="rec-bullets"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Quantitative Data (Charts) -->
+        <section>
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-stone-800 mb-2">📊 วิเคราะห์ข้อมูลเชิงปริมาณแยกตามรุ่น (ราคา & ประกัน)</h2>
+                <p class="text-stone-500">เปรียบเทียบช่วงราคาโดยประมาณอย่างแน่ชัด และระยะเวลาการรับประกันของแต่ละระบบ</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 flex flex-col">
+                    <h3 class="text-lg font-bold text-stone-800 mb-1">เปรียบเทียบช่วงราคา (บาท/กล้อง)</h3>
+                    <p class="text-sm text-stone-500 mb-6">ราคาโดยประมาณเฉลี่ยต่อ 1 จุด (รวมค่าเครื่องบันทึกในระบบใหญ่)</p>
+                    <div class="flex-grow flex items-center justify-center">
+                        <div class="chart-container">
+                            <canvas id="priceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 flex flex-col">
+                    <h3 class="text-lg font-bold text-stone-800 mb-1">ระยะเวลาประกันมาตรฐาน (เดือน)</h3>
+                    <p class="text-sm text-stone-500 mb-6">ความคุ้มครองตัวเครื่องและกล้องจากศูนย์ไทย</p>
+                    <div class="flex-grow flex items-center justify-center">
+                        <div class="chart-container">
+                            <canvas id="warrantyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Qualitative Data (Specs Grid) -->
+        <section class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 md:p-10">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-stone-800 mb-2">📋 ข้อมูลเจาะลึก 6 ประเด็นสำคัญ + ผู้จัดจำหน่าย</h2>
+                <p class="text-stone-500">เปรียบเทียบสเปคเชิงลึกของแต่ละยี่ห้อ รุ่น และแหล่งจำหน่ายในไทย เพื่อความมั่นใจในการใช้งานระยะยาว</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Model 1 -->
+                <div class="bg-stone-50 rounded-xl p-6 border-t-4 type-red hover:bg-red-50 transition-colors shadow-sm">
+                    <h3 class="text-lg font-bold text-red-600 mb-1 flex items-center gap-2">
+                        <span>1.</span> ยี่ห้อ: Xiaomi / TP-Link
+                    </h3>
+                    <p class="text-sm font-medium text-stone-800 mb-1 ml-6">รุ่น: Xiaomi C300 / Tapo C200</p>
+                    <p class="text-xs text-stone-500 mb-4 ml-6">(กล้อง Wi-Fi อัจฉริยะแบบ Standalone)</p>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">💰</span>
+                            <div><span class="font-semibold text-stone-700">1. ราคา:</span> <span class="text-stone-600">ประมาณ 800 - 1,500 บาท / เครื่อง</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">🏪</span>
+                            <div><span class="font-semibold text-stone-700">ผู้จัดจำหน่าย:</span> <span class="text-stone-600">Xiaomi Store, TP-Link Thailand, IT City, Banana IT</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">🛡️</span>
+                            <div><span class="font-semibold text-stone-700">2. ประกัน:</span> <span class="text-stone-600">1 ปี (รับประกันศูนย์ไทย)</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">🏢</span>
+                            <div><span class="font-semibold text-stone-700">3. การใช้งาน:</span> <span class="text-stone-600">เหมาะกับ **บ้านพักอาศัย และ คอนโด** (ดูสัตว์เลี้ยง หมุนกล้อง 360 องศา คุยโต้ตอบได้)</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">📱</span>
+                            <div><span class="font-semibold text-stone-700">4. แอปพลิเคชัน:</span> <span class="text-stone-600">Mi Home / Tapo (iOS & Android)</span></div>
+                        </div>
+                        <div class="flex items-start gap-2 pt-2 border-t border-stone-200">
+                            <span class="text-lg mt-0.5">🔧</span>
+                            <div><span class="font-semibold text-stone-700">5. วิธีติดตั้ง:</span> <span class="text-stone-600">เสียบปลั๊กไฟและตั้งไว้บนตู้/ยึดเพดาน <span class="text-red-600 font-medium">บันทึกวิดีโอลง Micro SD Card ที่ตัวเครื่อง ต้องมี Wi-Fi Router 2.4GHz ในระยะ</span></span></div>
+                        </div>
+                        <div class="flex items-start gap-2 pt-2 border-t border-stone-200">
+                            <span class="text-lg mt-0.5">📏</span>
+                            <div><span class="font-semibold text-stone-700">6. ระยะทาง & สัดส่วน:</span> <span class="text-stone-600">ต้องใช้ **1 เครื่อง ต่อ 1 ห้อง** และระยะสัญญาณจะจำกัดอยู่แค่ในรัศมีที่ Wi-Fi ไปถึงเท่านั้น</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model 2 -->
+                <div class="bg-stone-50 rounded-xl p-6 border-t-4 type-cyan hover:bg-cyan-50 transition-colors shadow-sm">
+                    <h3 class="text-lg font-bold text-cyan-700 mb-1 flex items-center gap-2">
+                        <span>2.</span> ยี่ห้อ: Hikvision / Dahua
+                    </h3>
+                    <p class="text-sm font-medium text-stone-800 mb-1 ml-6">รุ่น: ColorVu Series / Full-color + NVR</p>
+                    <p class="text-xs text-stone-500 mb-4 ml-6">(ระบบกล้อง IP Camera เดินสาย LAN)</p>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">💰</span>
+                            <div><span class="font-semibold text-stone-700">1. ราคา:</span> <span class="text-stone-600">เฉลี่ย 1,500 - 3,000 บาท/จุด (คิดรวมค่ากล้องและหารค่าเครื่องบันทึก NVR)</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">🏪</span>
+                            <div><span class="font-semibold text-stone-700">ผู้จัดจำหน่าย:</span> <span class="text-stone-600">Hikvision Thailand (SIS, VST ECS), Dahua Thailand, ร้านติดตั้งกล้องทั่วประเทศ</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">🛡️</span>
+                            <div><span class="font-semibold text-stone-700">2. ประกัน:</span> <span class="text-stone-600">2 - 3 ปี (ฮาร์ดดิสก์เกรด CCTV รับประกันแยกต่างหาก)</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">🏢</span>
+                            <div><span class="font-semibold text-stone-700">3. การใช้งาน:</span> <span class="text-stone-600">เหมาะกับ **หอพัก อพาร์ตเมนต์ รอบบ้าน** (ทนแดดทนฝน ภาพสี 24 ชม. ป้องกันข้อมูลสูญหายดีเยี่ยม)</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">📱</span>
+                            <div><span class="font-semibold text-stone-700">4. แอปพลิเคชัน:</span> <span class="text-stone-600">Hik-Connect / DMSS / ดูผ่านจอ Monitor ส่วนกลาง</span></div>
+                        </div>
+                        <div class="flex items-start gap-2 pt-2 border-t border-stone-200">
+                            <span class="text-lg mt-0.5">🔧</span>
+                            <div><span class="font-semibold text-stone-700">5. วิธีติดตั้ง:</span> <span class="text-stone-600">เดินสาย LAN (UTP) จากกล้องทุกตัวมารวมที่เครื่องบันทึก NVR <span class="text-cyan-600 font-medium">จ่ายไฟไปพร้อมสาย LAN ได้เลย (PoE) ไม่ต้องเสียบปลั๊กที่จุดติดกล้อง</span></span></div>
+                        </div>
+                        <div class="flex items-start gap-2 pt-2 border-t border-stone-200">
+                            <span class="text-lg mt-0.5">📏</span>
+                            <div><span class="font-semibold text-stone-700">6. ระยะทาง & สัดส่วน:</span> <span class="text-stone-600">ติดกี่ตัวก็ได้ตามต้องการ เช่น **1-4 เครื่อง ต่อ 1 ชั้น** ลากสาย LAN ได้ไกล 100 เมตรต่อกล้อง ไม่ต้องง้อสัญญาณ Wi-Fi</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model 3 -->
+                <div class="bg-stone-50 rounded-xl p-6 border-t-4 type-slate hover:bg-slate-50 transition-colors shadow-sm">
+                    <h3 class="text-lg font-bold text-slate-600 mb-1 flex items-center gap-2">
+                        <span>3.</span> ยี่ห้อ: Uniview (UNV) / Axis
+                    </h3>
+                    <p class="text-sm font-medium text-stone-800 mb-1 ml-6">รุ่น: Prime AI Series / P-Series</p>
+                    <p class="text-xs text-stone-500 mb-4 ml-6">(ระบบกล้อง AI อัจฉริยะสำหรับองค์กร)</p>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">💰</span>
+                            <div><span class="font-semibold text-stone-700">1. ราคา:</span> <span class="text-stone-600">ประมาณ 5,000 - 15,000+ บาท / กล้อง (สเปคงานโครงการ AI)</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">🏪</span>
+                            <div><span class="font-semibold text-stone-700">ผู้จัดจำหน่าย:</span> <span class="text-stone-600">Uniview Thailand, Axis Communications, System Integrator (SI) ระดับองค์กร</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">🛡️</span>
+                            <div><span class="font-semibold text-stone-700">2. ประกัน:</span> <span class="text-stone-600">3 - 5 ปี (ตามเงื่อนไขโปรเจกต์)</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">🏢</span>
+                            <div><span class="font-semibold text-stone-700">3. การใช้งาน:</span> <span class="text-stone-600">เหมาะกับ **บริษัท สำนักงานใหญ่ และ โรงงาน** (สแกนป้ายทะเบียน นับจำนวนคน ตรวจจับการบุกรุกข้ามเส้นแม่นยำ)</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-lg mt-0.5">📱</span>
+                            <div><span class="font-semibold text-stone-700">4. แอปพลิเคชัน:</span> <span class="text-stone-600">EZView / ซอฟต์แวร์ VMS (Video Management System) ในห้อง Control Room</span></div>
+                        </div>
+                        <div class="flex items-start gap-2 pt-2 border-t border-stone-200">
+                            <span class="text-lg mt-0.5">🔧</span>
+                            <div><span class="font-semibold text-stone-700">5. วิธีติดตั้ง:</span> <span class="text-stone-600">เดินสายระบบ Fiber Optic หรือ LAN ความเร็วสูง เข้าสู่สวิตช์เครือข่ายขององค์กร และ <span class="text-slate-600 font-medium">บันทึกข้อมูลระดับ Big Data บนเซิร์ฟเวอร์ส่วนกลาง</span></span></div>
+                        </div>
+                        <div class="flex items-start gap-2 pt-2 border-t border-stone-200">
+                            <span class="text-lg mt-0.5">📏</span>
+                            <div><span class="font-semibold text-stone-700">6. ระยะทาง & สัดส่วน:</span> <span class="text-stone-600">ติดตั้งอิสระข้ามตึกหรือข้ามสาขาได้ ระยะทางไม่จำกัดเมื่อวิ่งผ่านเครือข่ายองค์กร มุมมองกล้อง 1 ตัวสามารถคลุมพื้นที่ได้กว้างระดับโซน (20-50 ตร.ม.)</span></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const appState = {
+            selectedType: null
+        };
+
+        const recommendationData = {
+            home: {
+                subtitle: 'เหมาะสำหรับ: บ้านเดี่ยว / คอนโด',
+                title: 'ยี่ห้อ Xiaomi/TP-Link รุ่น Wi-Fi IP Camera',
+                price: 'ราคาประมาณ: 800 - 1,500 บาท / เครื่อง',
+                distributor: '🏪 ตัวแทนจำหน่าย: ร้าน Official Store, IT City, Banana',
+                distributorColor: 'bg-red-100 text-red-800',
+                desc: 'กล้องวงจรปิดแบบตั้งโต๊ะหรือยึดเพดาน ติดตั้งง่ายด้วยตัวเอง เหมาะสำหรับดูคนในบ้านหรือสัตว์เลี้ยง',
+                icon: '🏠',
+                color: 'bg-red-50',
+                border: 'border-red-500',
+                textColor: 'text-red-700',
+                bullets: [
+                    '✓ หมุนซ้ายขวา ขึ้นลงได้ 360 องศา ดูผ่านมือถือได้ทุกที่',
+                    '✓ มีไมค์และลำโพง คุยโต้ตอบกับคนในบ้านได้',
+                    '✓ บันทึกภาพลง Micro SD Card (ซื้อแยก)',
+                    '⚠ ข้อจำกัด: หากมีคนขโมยกล้องไป ข้อมูลวิดีโอในกล้องจะหายไปด้วย'
+                ]
+            },
+            dorm: {
+                subtitle: 'เหมาะสำหรับ: หอพัก / อพาร์ตเมนต์',
+                title: 'ยี่ห้อ Hikvision/Dahua ระบบ PoE + NVR',
+                price: 'ราคาประมาณ: 1,500 - 3,000 บาท / จุด (เฉลี่ยตามจำนวนกล้อง)',
+                distributor: '🏪 ตัวแทนจำหน่าย: ศูนย์ Hikvision/Dahua, ช่างกล้องทั่วประเทศ',
+                distributorColor: 'bg-cyan-100 text-cyan-800',
+                desc: 'ระบบกล้องเดินสายที่เสถียรที่สุด ข้อมูลถูกรวมไปเก็บในที่ปลอดภัยในกล่อง NVR กลาง',
+                icon: '🏢',
+                color: 'bg-cyan-50',
+                border: 'border-cyan-500',
+                textColor: 'text-cyan-700',
+                bullets: [
+                    '✓ สัญญาณเสถียร 100% ไม่สะดุดเหมือนกล้อง Wi-Fi',
+                    '✓ ภาพสี 24 ชั่วโมงแม้ในที่มืดสนิท (ซีรีส์ ColorVu/Full-color)',
+                    '✓ ใช้สาย LAN เส้นเดียวส่งทั้งภาพและไฟเลี้ยง (PoE) เข้ากล้องแต่ละตัว',
+                    '⚠ ข้อจำกัด: ต้องใช้ช่างผู้เชี่ยวชาญในการเดินสาย และเจาะผนังอาคาร'
+                ]
+            },
+            factory: {
+                subtitle: 'เหมาะสำหรับ: บริษัท / สำนักงานใหญ่ / โรงงาน',
+                title: 'ยี่ห้อ UNV / Axis ระบบ AI Smart Camera',
+                price: 'ราคาประมาณ: 5,000 - 15,000+ บาท / กล้อง',
+                distributor: '🏪 ตัวแทนจำหน่าย: System Integrator (SI) ระดับองค์กร',
+                distributorColor: 'bg-slate-100 text-slate-800',
+                desc: 'ยกระดับจากกล้องบันทึกภาพ เป็นเซ็นเซอร์อัจฉริยะที่ช่วยวิเคราะห์ความปลอดภัยในโรงงาน/บริษัท',
+                icon: '🏭',
+                color: 'bg-slate-50',
+                border: 'border-slate-500',
+                textColor: 'text-slate-700',
+                bullets: [
+                    '✓ AI แยกแยะคนและยานพาหนะ ลดการแจ้งเตือนผิดพลาดจากใบไม้หรือสัตว์',
+                    '✓ รองรับระบบอ่านป้ายทะเบียน (LPR) เพื่อเปิดไม้กั้นอัตโนมัติ',
+                    '✓ ระบบ VMS ดูผ่านห้องคอนโทรล (Control Room) ควบรวมได้หลายสาขา',
+                    '⚠ ข้อจำกัด: ราคาสูง ต้องมี Infrastructure ของเซิร์ฟเวอร์เครือข่ายรองรับ'
+                ]
+            }
+        };
+
+        function selectMeter(type) {
+            appState.selectedType = type;
+            
+            ['btn-home', 'btn-dorm', 'btn-factory'].forEach(id => {
+                document.getElementById(id).classList.remove('ring-2', 'ring-offset-2');
+            });
+            document.getElementById(`btn-${type}`).classList.add('ring-2', 'ring-offset-2');
+
+            const resultBox = document.getElementById('recommendation-result');
+            const data = recommendationData[type];
+
+            resultBox.className = `rounded-xl p-6 border-l-8 fade-in transition-all mt-6 ${data.color} ${data.border}`;
+            
+            document.getElementById('rec-icon').innerText = data.icon;
+            document.getElementById('rec-subtitle').innerText = data.subtitle;
+            document.getElementById('rec-subtitle').className = `text-sm font-semibold uppercase tracking-wider mb-1 ${data.textColor}`;
+            document.getElementById('rec-title').innerText = data.title;
+            document.getElementById('rec-title').className = `text-2xl font-bold mb-1 ${data.textColor}`;
+            document.getElementById('rec-price').innerText = data.price;
+            document.getElementById('rec-price').className = `text-stone-700 font-bold text-lg`;
+            
+            const distElement = document.getElementById('rec-distributor');
+            distElement.innerText = data.distributor;
+            distElement.className = `text-sm font-medium px-3 py-1 rounded-full inline-block ${data.distributorColor}`;
+
+            document.getElementById('rec-desc').innerText = data.desc;
+            
+            const bulletsHtml = data.bullets.map(b => `<li>${b}</li>`).join('');
+            document.getElementById('rec-bullets').innerHTML = bulletsHtml;
+
+            resultBox.classList.remove('hidden');
+        }
+
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            for (let i = 0; i < words.length; i++) {
+                if ((currentLine + words[i]).length > 16) {
+                    if (currentLine) lines.push(currentLine.trim());
+                    currentLine = words[i] + ' ';
+                } else {
+                    currentLine += words[i] + ' ';
+                }
+            }
+            if (currentLine) lines.push(currentLine.trim());
+            return lines;
+        }
+
+        // Labels for CCTV Systems
+        const labelsRaw = ['Xiaomi/Tapo (Wi-Fi Camera)', 'Hikvision/Dahua (PoE + NVR)', 'UNV/Axis (AI Enterprise)'];
+        const chartLabels = labelsRaw.map(wrapLabel);
+
+        // Colors: Red, Cyan, Slate
+        const colors = {
+            red: { base: '#ef4444', bg: 'rgba(239, 68, 68, 0.8)', bgLight: 'rgba(239, 68, 68, 0.2)' },
+            cyan: { base: '#06b6d4', bg: 'rgba(6, 182, 212, 0.8)', bgLight: 'rgba(6, 182, 212, 0.2)' },
+            slate: { base: '#64748b', bg: 'rgba(100, 116, 139, 0.8)', bgLight: 'rgba(100, 116, 139, 0.2)' }
+        };
+
+        const bgColors = [colors.red.bg, colors.cyan.bg, colors.slate.bg];
+        const borderColors = [colors.red.base, colors.cyan.base, colors.slate.base];
+        const bgColorsLight = [colors.red.bgLight, colors.cyan.bgLight, colors.slate.bgLight];
+
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            },
+            titleFont: { family: 'Kanit' },
+            bodyFont: { family: 'Kanit' },
+            padding: 12,
+            cornerRadius: 8
+        };
+
+        // Price Chart Implementation
+        const ctxPrice = document.getElementById('priceChart').getContext('2d');
+        new Chart(ctxPrice, {
+            type: 'bar',
+            data: {
+                labels: chartLabels,
+                datasets: [
+                    {
+                        label: 'ราคาเริ่มต้นขั้นต่ำ',
+                        data: [800, 1500, 5000],
+                        backgroundColor: bgColors,
+                        borderColor: borderColors,
+                        borderWidth: 1,
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'ราคาสูงสุดโดยประมาณ',
+                        data: [1500, 3000, 15000],
+                        backgroundColor: bgColorsLight,
+                        borderColor: borderColors,
+                        borderWidth: 1,
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { font: { family: 'Kanit' } } },
+                    tooltip: commonTooltipConfig
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'บาท (THB)', font: { family: 'Kanit' } },
+                        ticks: { font: { family: 'Kanit' } }
+                    },
+                    x: {
+                        ticks: { font: { family: 'Kanit' } },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // Warranty Chart Implementation
+        const ctxWarranty = document.getElementById('warrantyChart').getContext('2d');
+        new Chart(ctxWarranty, {
+            type: 'bar',
+            data: {
+                labels: chartLabels,
+                datasets: [{
+                    label: 'ระยะเวลาคุ้มครองสูงสุด (เดือน)',
+                    data: [12, 36, 60], 
+                    backgroundColor: bgColors,
+                    borderColor: borderColors,
+                    borderWidth: 1,
+                    borderRadius: 6,
+                    barThickness: 40
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltipConfig
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'เดือน', font: { family: 'Kanit' } },
+                        ticks: { font: { family: 'Kanit' }, stepSize: 12 }
+                    },
+                    y: {
+                        ticks: { font: { family: 'Kanit' } },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
